@@ -19,6 +19,33 @@ const nextConfig = {
   reactStrictMode: true,
   // Power header removal for security & tiny speed gain
   poweredByHeader: false,
+  async headers() {
+    // 'unsafe-eval' is only needed by the dev server
+    const evalSrc = process.env.NODE_ENV === 'production' ? '' : " 'unsafe-eval'"
+    const csp = [
+      "default-src 'self'",
+      `script-src 'self' 'unsafe-inline'${evalSrc} https://va.vercel-scripts.com`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://vitals.vercel-insights.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join('; ')
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Content-Security-Policy', value: csp },
+        ],
+      },
+    ]
+  },
 }
 
 module.exports = nextConfig

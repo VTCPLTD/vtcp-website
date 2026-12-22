@@ -1,0 +1,9 @@
+{
+  "name": "CÔNG TY TNHH VTCP",
+  "short_name": "VTCP",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a0b14",
+  "theme_color": "#0a0b14",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}
