@@ -41,6 +41,8 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'interest-cohort=(), geolocation=(), microphone=(), camera=()' },
+          { key: 'Cache-Control', value: 'public, max-age=0, stale-while-revalidate=60' },
           { key: 'Content-Security-Policy', value: csp },
         ],
       },
